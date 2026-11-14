@@ -1,0 +1,34 @@
+[
+  {
+    "roomId": "1",
+    "date": "2026-11-20",
+    "isClosed": false,
+    "customPrice": 20000,
+    "minStay": 2,
+    "note": "Weekend Rate"
+  },
+  {
+    "roomId": "1",
+    "date": "2026-11-21",
+    "isClosed": false,
+    "customPrice": 20000,
+    "minStay": 2,
+    "note": "Weekend Rate"
+  },
+  {
+    "roomId": "2",
+    "date": "2026-11-24",
+    "isClosed": false,
+    "customPrice": 12000,
+    "minStay": 1,
+    "note": "Balcony Maintenance"
+  },
+  {
+    "roomId": "1",
+    "date": "2026-11-18",
+    "isClosed": false,
+    "customPrice": 16000,
+    "minStay": 1,
+    "note": ""
+  }
+]
