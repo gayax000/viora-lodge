@@ -592,12 +592,13 @@ export default function Home() {
               style={{ aspectRatio: "4/5", backgroundColor: "var(--beige)" }}
             >
               <img
-                src="/rooms/family/family-window-view.jpg"
-                alt="Peaceful view from Viora Lodge"
+                src="/about-lodge.jpg?v=2"
+                alt="Sunlit mountain balcony and tea hills at Viora Lodge"
                 style={{
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
+                  objectPosition: "center center",
                   display: "block",
                 }}
               />
