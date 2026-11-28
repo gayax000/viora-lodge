@@ -158,14 +158,14 @@ const showcaseImages = [
     subtitle: "Artistic hill-country comfort & acoustic guitar",
   },
   {
-    src: "/rooms/triple/triple-balcony-view.jpg",
-    alt: "Tea Plantation Balcony View",
-    tag: "Private Balcony & Tea Hills",
+    src: "/rooms/family/family-window-view.jpg",
+    alt: "Nature View Corner Window",
+    tag: "Nature View Window",
   },
   {
-    src: "/rooms/family/family-stone-wall.jpg",
-    alt: "Signature Rustic Stone Wall",
-    tag: "Rustic Stone Wall Suite",
+    src: "/rooms/triple/triple-dining.jpg",
+    alt: "Sunlit Mountain Dining Space",
+    tag: "Mountain Dining Corner",
   },
   {
     src: "/rooms/family/family-bed-window.jpg",
@@ -179,7 +179,7 @@ const showcaseImages = [
   },
 ];
 
-/* ── All 15 Photos for Lightbox View ── */
+/* ── All 14 Photos for Lightbox View ── */
 const allGalleryImages = [
   "/rooms/triple/triple-guitar-corner.jpg",
   "/rooms/triple/triple-balcony-view.jpg",
@@ -195,7 +195,6 @@ const allGalleryImages = [
   "/rooms/family/family-bathroom.jpg",
   "/rooms/triple/triple-bed-angle.jpg",
   "/rooms/triple/triple-bathroom.jpg",
-  "/hero.jpg",
 ];
 
 /* ── Reviews ── */
@@ -1053,6 +1052,7 @@ export default function Home() {
             <img
               src={showcaseImages[0].src}
               alt={showcaseImages[0].alt}
+              style={{ objectPosition: "center 0%" }}
             />
             <div className="showcase-overlay">
               <div>
