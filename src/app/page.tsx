@@ -55,7 +55,7 @@ const rooms: Room[] = [
       "/rooms/triple/triple-bed-main.jpg",
       "/rooms/triple/triple-balcony-view.jpg",
       "/rooms/triple/triple-sliding-doors.jpg",
-      "/rooms/triple/triple-guitar-corner.jpg",
+      "/rooms/triple/triple-guitar-balcony.jpg",
       "/rooms/triple/triple-daybed.jpg",
       "/rooms/triple/triple-bed-angle.jpg",
       "/rooms/triple/triple-dining.jpg",
@@ -149,12 +149,12 @@ const amenities = [
   },
 ];
 
-/* ── 5 Curated Showcase Images (Photo 1 = Guitar Corner) ── */
+/* ── 5 Curated Showcase Images (Photo 1 = Guitar & Balcony) ── */
 const showcaseImages = [
   {
-    src: "/rooms/triple/triple-guitar-corner.jpg",
-    alt: "Acoustic Lounge Corner & Teak Wood",
-    tag: "Acoustic Lounge Corner",
+    src: "/rooms/triple/triple-guitar-balcony.jpg",
+    alt: "Acoustic Lounge, Guitar & Mountain Balcony View",
+    tag: "Acoustic Lounge & Balcony",
     subtitle: "Artistic hill-country comfort & acoustic guitar",
   },
   {
@@ -168,9 +168,9 @@ const showcaseImages = [
     tag: "Mountain Dining Corner",
   },
   {
-    src: "/rooms/family/family-bed-window.jpg",
-    alt: "Sunlit Mountain Bedroom",
-    tag: "Mountain Bedroom",
+    src: "/rooms/triple/triple-bathroom.jpg",
+    alt: "Modern En-Suite Bathroom with Hot Water",
+    tag: "Modern Bathroom",
   },
   {
     src: "/rooms/family/family-dining.jpg",
@@ -179,22 +179,22 @@ const showcaseImages = [
   },
 ];
 
-/* ── All 14 Photos for Lightbox View ── */
+/* ── All 14 Photos for Lightbox View (4 swapped with 14) ── */
 const allGalleryImages = [
-  "/rooms/triple/triple-guitar-corner.jpg",
-  "/rooms/triple/triple-balcony-view.jpg",
-  "/rooms/family/family-stone-wall.jpg",
-  "/rooms/family/family-bed-window.jpg",
-  "/rooms/family/family-dining.jpg",
-  "/rooms/triple/triple-bed-main.jpg",
-  "/rooms/family/family-window-view.jpg",
-  "/rooms/triple/triple-daybed.jpg",
-  "/rooms/triple/triple-sliding-doors.jpg",
-  "/rooms/family/family-vanity.jpg",
-  "/rooms/triple/triple-dining.jpg",
-  "/rooms/family/family-bathroom.jpg",
-  "/rooms/triple/triple-bed-angle.jpg",
-  "/rooms/triple/triple-bathroom.jpg",
+  "/rooms/triple/triple-guitar-balcony.jpg", // 1 (New uploaded guitar image)
+  "/rooms/triple/triple-balcony-view.jpg",   // 2
+  "/rooms/family/family-stone-wall.jpg",    // 3
+  "/rooms/triple/triple-bathroom.jpg",       // 4 (Swapped with 14)
+  "/rooms/family/family-dining.jpg",        // 5
+  "/rooms/triple/triple-bed-main.jpg",       // 6
+  "/rooms/family/family-window-view.jpg",   // 7
+  "/rooms/triple/triple-daybed.jpg",        // 8
+  "/rooms/triple/triple-sliding-doors.jpg", // 9
+  "/rooms/family/family-vanity.jpg",        // 10
+  "/rooms/triple/triple-dining.jpg",        // 11
+  "/rooms/family/family-bathroom.jpg",      // 12
+  "/rooms/triple/triple-bed-angle.jpg",     // 13
+  "/rooms/family/family-bed-window.jpg",    // 14 (Swapped with 4)
 ];
 
 /* ── Reviews ── */
@@ -1052,7 +1052,7 @@ export default function Home() {
             <img
               src={showcaseImages[0].src}
               alt={showcaseImages[0].alt}
-              style={{ objectPosition: "center 0%" }}
+              style={{ objectPosition: "center center" }}
             />
             <div className="showcase-overlay">
               <div>
