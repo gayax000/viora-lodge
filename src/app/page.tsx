@@ -149,17 +149,53 @@ const amenities = [
   },
 ];
 
-/* ── Gallery Images ── */
-const galleryImages = [
-  { src: "/rooms/family/family-stone-wall.jpg", alt: "Family Suite — Stone Wall Feature" },
-  { src: "/rooms/triple/triple-balcony-view.jpg", alt: "Tea Garden Balcony View" },
-  { src: "/rooms/family/family-bed-window.jpg", alt: "Family Suite Bedroom" },
-  { src: "/rooms/triple/triple-bed-main.jpg", alt: "Triple Room — Main Bed" },
-  { src: "/rooms/family/family-dining.jpg", alt: "Private Dining Space" },
-  { src: "/rooms/triple/triple-guitar-corner.jpg", alt: "Cozy Lounge Corner" },
-  { src: "/rooms/family/family-bathroom.jpg", alt: "Modern En-Suite Bathroom" },
-  { src: "/rooms/triple/triple-daybed.jpg", alt: "Daybed & Mountain View" },
-  { src: "/rooms/family/family-window-view.jpg", alt: "Window with Nature View" },
+/* ── 5 Curated Showcase Images (Photo 1 = Guitar Corner) ── */
+const showcaseImages = [
+  {
+    src: "/rooms/triple/triple-guitar-corner.jpg",
+    alt: "Acoustic Lounge Corner & Teak Wood",
+    tag: "Acoustic Lounge Corner",
+    subtitle: "Artistic hill-country comfort & acoustic guitar",
+  },
+  {
+    src: "/rooms/triple/triple-balcony-view.jpg",
+    alt: "Tea Plantation Balcony View",
+    tag: "Private Balcony & Tea Hills",
+  },
+  {
+    src: "/rooms/family/family-stone-wall.jpg",
+    alt: "Signature Rustic Stone Wall",
+    tag: "Rustic Stone Wall Suite",
+  },
+  {
+    src: "/rooms/family/family-bed-window.jpg",
+    alt: "Sunlit Mountain Bedroom",
+    tag: "Mountain Bedroom",
+  },
+  {
+    src: "/rooms/family/family-dining.jpg",
+    alt: "Private Teak Dining Area",
+    tag: "Private Dining Space",
+  },
+];
+
+/* ── All 15 Photos for Lightbox View ── */
+const allGalleryImages = [
+  "/rooms/triple/triple-guitar-corner.jpg",
+  "/rooms/triple/triple-balcony-view.jpg",
+  "/rooms/family/family-stone-wall.jpg",
+  "/rooms/family/family-bed-window.jpg",
+  "/rooms/family/family-dining.jpg",
+  "/rooms/triple/triple-bed-main.jpg",
+  "/rooms/family/family-window-view.jpg",
+  "/rooms/triple/triple-daybed.jpg",
+  "/rooms/triple/triple-sliding-doors.jpg",
+  "/rooms/family/family-vanity.jpg",
+  "/rooms/triple/triple-dining.jpg",
+  "/rooms/family/family-bathroom.jpg",
+  "/rooms/triple/triple-bed-angle.jpg",
+  "/rooms/triple/triple-bathroom.jpg",
+  "/hero.jpg",
 ];
 
 /* ── Reviews ── */
@@ -1001,44 +1037,122 @@ export default function Home() {
           </h2>
         </div>
 
-        {/* Masonry gallery */}
-        <div
-          className="gallery-grid reveal"
-          style={{ padding: "0 6px 6px" }}
-        >
-          {galleryImages.map((img, i) => (
-            <div
-              key={i}
-              className="gallery-item"
-              style={{ cursor: "pointer" }}
-              onClick={() =>
-                setLightbox({
-                  isOpen: true,
-                  images: galleryImages.map((g) => g.src),
-                  title: "Viora Lodge Gallery",
-                })
-              }
-            >
-              <img src={img.src} alt={img.alt} />
-              <div className="gallery-overlay">
+        {/* Curated 5-Photo Luxury Showcase */}
+        <div className="showcase-grid-5 reveal" style={{ padding: "0 16px" }}>
+          {/* Photo 1: Featured Left — Guitar & Acoustic Corner */}
+          <div
+            className="showcase-left"
+            onClick={() =>
+              setLightbox({
+                isOpen: true,
+                images: allGalleryImages,
+                title: "Life at Viora Lodge",
+              })
+            }
+          >
+            <img
+              src={showcaseImages[0].src}
+              alt={showcaseImages[0].alt}
+            />
+            <div className="showcase-overlay">
+              <div>
                 <span
                   style={{
-                    color: "var(--white)",
-                    fontSize: "11px",
-                    fontWeight: 600,
-                    letterSpacing: "1.5px",
-                    textTransform: "uppercase",
+                    display: "inline-block",
                     fontFamily: "var(--font-body)",
-                    opacity: 0,
-                    transition: "opacity 0.3s ease 0.1s",
+                    fontSize: "10px",
+                    fontWeight: 700,
+                    letterSpacing: "2.5px",
+                    textTransform: "uppercase",
+                    color: "var(--gold-light)",
+                    marginBottom: "6px",
                   }}
-                  className="gallery-hint-text"
                 >
-                  View Photo
+                  {showcaseImages[0].tag}
                 </span>
+                <h4
+                  style={{
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "clamp(18px, 2.5vw, 24px)",
+                    fontWeight: 500,
+                    color: "var(--white)",
+                    lineHeight: 1.25,
+                    marginBottom: "6px",
+                  }}
+                >
+                  {showcaseImages[0].subtitle}
+                </h4>
+                <p
+                  style={{
+                    fontSize: "12px",
+                    color: "rgba(255,255,255,0.75)",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "6px",
+                  }}
+                >
+                  <span>Click to view full gallery</span>
+                  <span>→</span>
+                </p>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Photos 2, 3, 4, 5: 2x2 Grid on Right */}
+          <div className="showcase-right">
+            {showcaseImages.slice(1).map((img, idx) => {
+              const isLast = idx === 3; // 5th photo overall
+              return (
+                <div
+                  key={idx}
+                  className="showcase-item"
+                  onClick={() =>
+                    setLightbox({
+                      isOpen: true,
+                      images: allGalleryImages,
+                      title: "Life at Viora Lodge",
+                    })
+                  }
+                >
+                  <img src={img.src} alt={img.alt} />
+                  <div className="showcase-overlay">
+                    <span
+                      style={{
+                        fontFamily: "var(--font-body)",
+                        fontSize: "11px",
+                        fontWeight: 600,
+                        letterSpacing: "1px",
+                        textTransform: "uppercase",
+                        color: "var(--white)",
+                      }}
+                    >
+                      {img.tag}
+                    </span>
+                  </div>
+
+                  {/* On the 5th photo, show the View All Photos pill badge */}
+                  {isLast && (
+                    <div className="view-all-badge">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                      </svg>
+                      <span>View All Photos ({allGalleryImages.length})</span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
