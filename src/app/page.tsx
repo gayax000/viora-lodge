@@ -54,7 +54,7 @@ const rooms: Room[] = [
     images: [
       "/rooms/triple/triple-bed-main.jpg",
       "/rooms/triple/triple-balcony-view.jpg",
-      "/rooms/triple/triple-sliding-doors.jpg",
+      "/rooms/triple/triple-balcony-doors-sunlit.jpg",
       "/rooms/triple/triple-guitar-balcony.jpg",
       "/rooms/triple/triple-daybed.jpg",
       "/rooms/triple/triple-bed-angle.jpg",
@@ -189,7 +189,7 @@ const allGalleryImages = [
   "/rooms/triple/triple-bed-main.jpg",       // 6
   "/rooms/family/family-window-view.jpg",   // 7
   "/rooms/triple/triple-daybed.jpg",        // 8
-  "/rooms/triple/triple-sliding-doors.jpg", // 9
+  "/rooms/triple/triple-balcony-doors-sunlit.jpg", // 9
   "/rooms/family/family-vanity.jpg",        // 10
   "/rooms/triple/triple-dining.jpg",        // 11
   "/rooms/family/family-bathroom.jpg",      // 12
@@ -592,7 +592,7 @@ export default function Home() {
               style={{ aspectRatio: "4/5", backgroundColor: "var(--beige)" }}
             >
               <img
-                src="/about-lodge.jpg?v=2"
+                src="/about-lodge.jpg?v=3"
                 alt="Sunlit mountain balcony and tea hills at Viora Lodge"
                 style={{
                   width: "100%",
