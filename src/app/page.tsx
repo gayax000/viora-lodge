@@ -592,7 +592,7 @@ export default function Home() {
               style={{ aspectRatio: "4/5", backgroundColor: "var(--beige)" }}
             >
               <img
-                src="/about-lodge.jpg?v=3"
+                src="/about-lodge.jpg?v=4"
                 alt="Sunlit mountain balcony and tea hills at Viora Lodge"
                 style={{
                   width: "100%",
