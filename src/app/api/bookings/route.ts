@@ -4,7 +4,7 @@ import { getAllDaySettings } from "@/lib/calendarStorage";
 
 // GET /api/bookings - Get all bookings
 export async function GET() {
-  const bookings = getAllBookings();
+  const bookings = await getAllBookings();
   return NextResponse.json({ success: true, bookings });
 }
 
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     }
 
     // 1. Verify that dates are not already booked
-    const allBookings = getAllBookings();
+    const allBookings = await getAllBookings();
     const isAlreadyBooked = allBookings.some(
       (b) =>
         b.roomId === String(roomId) &&
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     }
 
     // 2. Verify that dates are not manually closed by manager
-    const daySettings = getAllDaySettings();
+    const daySettings = await getAllDaySettings();
     const start = new Date(checkIn);
     const end = new Date(checkOut);
     for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    saveBooking(newBooking);
+    await saveBooking(newBooking);
 
     return NextResponse.json({ success: true, booking: newBooking });
   } catch (error) {
@@ -92,7 +92,7 @@ export async function PATCH(request: Request) {
       );
     }
 
-    const updated = updateBookingStatus(id, status);
+    const updated = await updateBookingStatus(id, status);
     if (!updated) {
       return NextResponse.json(
         { success: false, error: "Booking not found" },
@@ -100,7 +100,7 @@ export async function PATCH(request: Request) {
       );
     }
 
-    return NextResponse.json({ success: true, booking: updated });
+    return NextResponse.json({ success: true, booking: { id, status } });
   } catch (error) {
     return NextResponse.json(
       { success: false, error: "Internal Server Error" },

@@ -13,7 +13,7 @@ export async function GET(
   const { roomId } = await context.params;
   const cleanRoomId = roomId.replace(".ics", "");
 
-  const allBookings = getAllBookings();
+  const allBookings = await getAllBookings();
   const roomBookings = allBookings.filter(
     (b) => b.roomId === cleanRoomId && b.status !== "Cancelled"
   );
@@ -43,11 +43,10 @@ export async function GET(
   });
 
   // 2. Manually Closed Dates by Hotel Manager
-  const daySettings = getAllDaySettings().filter(
-    (s) => s.roomId === cleanRoomId && s.isClosed
-  );
-
-  const closedEvents = daySettings.map((s) => {
+  const allDaySettings = await getAllDaySettings();
+  const closedEvents = allDaySettings
+    .filter((s) => s.roomId === cleanRoomId && s.isClosed)
+    .map((s) => {
     const dtStart = formatIcalDate(s.date);
     const nextD = new Date(s.date);
     nextD.setDate(nextD.getDate() + 1);

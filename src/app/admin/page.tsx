@@ -32,10 +32,21 @@ export default function AdminDashboard() {
 
   // iCal import form state
   const [selectedRoomId, setSelectedRoomId] = useState("1");
-  const [selectedChannel, setSelectedChannel] = useState("Airbnb");
+  const [selectedChannel, setSelectedChannel] = useState("Booking.com");
   const [externalIcalUrl, setExternalIcalUrl] = useState("");
   const [syncLoading, setSyncLoading] = useState(false);
   const [syncFeedback, setSyncFeedback] = useState<string | null>(null);
+
+  // Synced OTA Channels
+  interface SyncedChannel {
+    id: string;
+    roomId: string;
+    channelName: string;
+    icalUrl: string;
+    lastSynced?: string;
+  }
+  const [channels, setChannels] = useState<SyncedChannel[]>([]);
+  const [syncAllLoading, setSyncAllLoading] = useState(false);
 
   // Check login session on mount
   useEffect(() => {
@@ -44,10 +55,59 @@ export default function AdminDashboard() {
       if (auth === "true") {
         setIsAuthenticated(true);
         fetchBookings();
+        fetchChannels();
       }
       setAuthChecked(true);
     }
   }, []);
+
+  const fetchChannels = async () => {
+    try {
+      const res = await fetch("/api/channels");
+      const data = await res.json();
+      if (data.success && data.channels) {
+        setChannels(data.channels);
+      }
+    } catch (err) {
+      console.error("Failed to load channels:", err);
+    }
+  };
+
+  const handleSyncAll = async () => {
+    setSyncAllLoading(true);
+    try {
+      const res = await fetch("/api/channels", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sync_all" }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSyncFeedback(`Successfully synced ${data.channelsSynced} channel(s)! (${data.newReservationsImported} new bookings added)`);
+        fetchBookings();
+        fetchChannels();
+      } else {
+        setSyncFeedback(`Sync note: ${data.errors?.join(", ") || "Completed with warnings"}`);
+      }
+    } catch {
+      setSyncFeedback("Network error while syncing channels.");
+    } finally {
+      setSyncAllLoading(false);
+    }
+  };
+
+  const handleDeleteChannel = async (id: string) => {
+    if (!confirm("Are you sure you want to disconnect this OTA channel?")) return;
+    try {
+      const res = await fetch(`/api/channels?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+      const data = await res.json();
+      if (data.success) {
+        fetchChannels();
+      }
+    } catch {
+      alert("Failed to disconnect channel");
+    }
+  };
 
   // Fetch real bookings from API
   const fetchBookings = async () => {
@@ -73,6 +133,7 @@ export default function AdminDashboard() {
       setIsAuthenticated(true);
       setPinError(false);
       fetchBookings();
+      fetchChannels();
     } else {
       setPinError(true);
     }
@@ -131,6 +192,7 @@ export default function AdminDashboard() {
         setSyncFeedback(data.message || "Calendar synchronized successfully!");
         setExternalIcalUrl("");
         fetchBookings();
+        fetchChannels();
       } else {
         setSyncFeedback(`Error: ${data.error || "Failed to sync"}`);
       }
@@ -488,17 +550,98 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            {/* Section B: Import Calendar Links */}
+            {/* Section B: Active Connected Channels & Auto-Sync */}
+            <div className="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xl">⚡</span>
+                    <h3 className="font-serif text-lg font-bold text-stone-900">
+                      Step 2: Automated 2-Way Channel Sync
+                    </h3>
+                  </div>
+                  <p className="text-xs text-stone-500 mt-1">
+                    All connected Booking.com and Airbnb channels are automatically synced every 30 minutes via background automation.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSyncAll}
+                  disabled={syncAllLoading || channels.length === 0}
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-lg text-xs uppercase tracking-wider transition disabled:opacity-50 shrink-0 flex items-center gap-2"
+                >
+                  {syncAllLoading ? "Syncing All Channels..." : "🔄 Sync All Channels Now"}
+                </button>
+              </div>
+
+              {channels.length === 0 ? (
+                <div className="bg-stone-50 border border-dashed border-stone-300 rounded-lg p-6 text-center text-xs text-stone-500">
+                  No OTA channels connected yet. Add your Booking.com or Airbnb calendar URL in Step 3 below!
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {channels.map((chan) => {
+                    const room = roomsList.find((r) => r.id === chan.roomId);
+                    const formattedSync = chan.lastSynced
+                      ? new Date(chan.lastSynced).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) +
+                        ", " +
+                        new Date(chan.lastSynced).toLocaleDateString()
+                      : "Never";
+
+                    return (
+                      <div
+                        key={chan.id}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-stone-50 rounded-lg border border-stone-200 text-xs"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`font-bold px-2 py-1 rounded text-[11px] ${
+                              chan.channelName === "Booking.com"
+                                ? "bg-blue-100 text-blue-800 border border-blue-200"
+                                : "bg-rose-100 text-rose-800 border border-rose-200"
+                            }`}
+                          >
+                            {chan.channelName}
+                          </span>
+                          <div>
+                            <span className="font-semibold text-stone-900">{room?.name || `Room ${chan.roomId}`}</span>
+                            <span className="text-stone-400 block text-[10px] break-all max-w-md truncate">
+                              {chan.icalUrl}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-3 shrink-0">
+                          <span className="text-stone-500 text-[11px]">
+                            Last synced: <strong className="text-stone-700">{formattedSync}</strong>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteChannel(chan.id)}
+                            className="text-rose-600 hover:text-rose-800 font-semibold px-2 py-1 hover:bg-rose-50 rounded transition"
+                            title="Disconnect channel"
+                          >
+                            Disconnect
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Section C: Connect New Channel */}
             <div className="bg-white rounded-xl border border-stone-200 p-6 shadow-sm">
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-xl">📥</span>
                 <h3 className="font-serif text-lg font-bold text-stone-900">
-                  Step 2: Import External Calendar (Airbnb / Booking.com)
+                  Step 3: Connect New Channel (Booking.com / Airbnb)
                 </h3>
               </div>
               <p className="text-xs text-stone-500 mb-6">
-                Paste the iCal export link from Airbnb or Booking.com here. Our system will import all reservation 
-                dates and block them on your website so you never get double-booked!
+                Paste the iCal export link from Booking.com or Airbnb here. Once connected, all current and future 
+                reservations will sync automatically without manual work!
               </p>
 
               <form onSubmit={handleImportIcal} className="space-y-4 max-w-2xl">
@@ -528,8 +671,8 @@ export default function AdminDashboard() {
                       onChange={(e) => setSelectedChannel(e.target.value)}
                       className="w-full border border-stone-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none"
                     >
-                      <option value="Airbnb">Airbnb</option>
                       <option value="Booking.com">Booking.com</option>
+                      <option value="Airbnb">Airbnb</option>
                       <option value="VRBO">VRBO</option>
                     </select>
                   </div>
@@ -542,7 +685,7 @@ export default function AdminDashboard() {
                   <input
                     type="url"
                     required
-                    placeholder="https://www.airbnb.com/calendar/ical/12345678.ics?s=..."
+                    placeholder="https://admin.booking.com/hotel/hoteladmin/ical.html?t=..."
                     value={externalIcalUrl}
                     onChange={(e) => setExternalIcalUrl(e.target.value)}
                     className="w-full border border-stone-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none"
@@ -554,7 +697,7 @@ export default function AdminDashboard() {
                   disabled={syncLoading}
                   className="bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold px-6 py-2.5 rounded-lg text-xs uppercase tracking-wider transition disabled:opacity-50"
                 >
-                  {syncLoading ? "Syncing Calendar..." : "Import & Sync Calendar"}
+                  {syncLoading ? "Connecting & Syncing..." : "Connect Channel & Sync Now"}
                 </button>
 
                 {syncFeedback && (

@@ -8,8 +8,9 @@ import { getAllBookings } from "@/lib/storage";
 
 export async function GET(request: NextRequest) {
   try {
-    const settings = getAllDaySettings();
-    const bookings = getAllBookings().filter((b) => b.status !== "Cancelled");
+    const settings = await getAllDaySettings();
+    const allBookings = await getAllBookings();
+    const bookings = allBookings.filter((b) => b.status !== "Cancelled");
 
     const rooms = [
       { id: "1", name: "Quadruple Family Suite", basePrice: 16000 },
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      bulkUpdateDaySettings(roomId, startDate, endDate, {
+      await bulkUpdateDaySettings(roomId, startDate, endDate, {
         isClosed: isClosed !== undefined ? Boolean(isClosed) : undefined,
         customPrice: customPrice !== undefined && customPrice !== "" ? Number(customPrice) : undefined,
         minStay: minStay !== undefined && minStay !== "" ? Number(minStay) : undefined,
@@ -68,7 +69,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const saved = saveDaySetting({
+    const saved = await saveDaySetting({
       roomId: String(roomId),
       date: String(date),
       isClosed: Boolean(isClosed),
