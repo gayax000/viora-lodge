@@ -241,7 +241,7 @@ export default function BookingModal({ room, onClose }: BookingModalProps) {
 
         {!confirmed ? (
           /* ─── BOOKING FORM ─── */
-          <div style={{ padding: "40px 36px 36px" }}>
+          <div className="p-5 sm:p-9">
             {/* Modal header */}
             <span
               style={{
@@ -298,7 +298,7 @@ export default function BookingModal({ room, onClose }: BookingModalProps) {
 
             <form onSubmit={handleBooking} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               {/* Dates row */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label style={labelStyle}>Check-in</label>
                   <input
@@ -397,7 +397,7 @@ export default function BookingModal({ room, onClose }: BookingModalProps) {
               </div>
 
               {/* Email & Phone */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label style={labelStyle}>Email</label>
                   <input
@@ -470,7 +470,7 @@ export default function BookingModal({ room, onClose }: BookingModalProps) {
           </div>
         ) : (
           /* ─── CONFIRMATION SCREEN ─── */
-          <div style={{ padding: "48px 36px", textAlign: "center" }}>
+          <div className="p-6 sm:p-12 text-center">
             {/* Success icon */}
             <div
               style={{

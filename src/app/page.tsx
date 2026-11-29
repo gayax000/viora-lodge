@@ -473,18 +473,11 @@ export default function Home() {
       ══════════════════════════════════ */}
       <section
         id="about"
-        style={{ padding: sectionPadding, backgroundColor: "var(--white)" }}
+        className="py-16 px-5 sm:px-8 md:py-24 md:px-10 bg-[var(--white)]"
       >
         <div
-          style={{
-            maxWidth,
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "80px",
-            alignItems: "center",
-          }}
-          className="md:grid-cols-2 grid-cols-1"
+          style={{ maxWidth, margin: "0 auto" }}
+          className="about-grid items-center"
         >
           {/* Text side */}
           <div className="reveal-left">
@@ -502,7 +495,7 @@ export default function Home() {
             <h2
               style={{
                 fontFamily: "var(--font-heading)",
-                fontSize: "clamp(30px, 4vw, 40px)",
+                fontSize: "clamp(28px, 4vw, 40px)",
                 fontWeight: 500,
                 color: "var(--charcoal)",
                 lineHeight: 1.2,
@@ -543,9 +536,9 @@ export default function Home() {
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr 1fr 1fr",
-                gap: "20px",
+                gap: "12px",
                 borderTop: "1px solid var(--beige-dark)",
-                paddingTop: "32px",
+                paddingTop: "24px",
               }}
             >
               {[
@@ -558,7 +551,7 @@ export default function Home() {
                     style={{
                       display: "block",
                       fontFamily: "var(--font-heading)",
-                      fontSize: "28px",
+                      fontSize: "clamp(22px, 5vw, 28px)",
                       fontWeight: 600,
                       color: "var(--charcoal)",
                       lineHeight: 1,
@@ -570,7 +563,7 @@ export default function Home() {
                   <span
                     style={{
                       display: "block",
-                      fontSize: "11px",
+                      fontSize: "clamp(10px, 2.5vw, 11px)",
                       fontWeight: 600,
                       letterSpacing: "0.5px",
                       color: "var(--warm-gray-light)",
@@ -606,15 +599,12 @@ export default function Home() {
             {/* Floating accent card */}
             <div
               style={{
-                position: "absolute",
-                bottom: "28px",
-                left: "-24px",
                 backgroundColor: "var(--white)",
-                padding: "16px 20px",
                 boxShadow: "0 8px 32px rgba(28,28,28,0.12)",
                 borderLeft: "3px solid var(--gold)",
-                maxWidth: "200px",
+                maxWidth: "210px",
               }}
+              className="absolute bottom-4 left-4 sm:-left-6 sm:bottom-7 p-3.5 sm:p-5"
             >
               <p
                 style={{
@@ -649,13 +639,13 @@ export default function Home() {
       ══════════════════════════════════ */}
       <section
         id="rooms"
-        style={{ padding: sectionPadding, backgroundColor: "var(--ivory)" }}
+        className="py-16 px-5 sm:px-8 md:py-24 md:px-10 bg-[var(--ivory)]"
       >
         <div style={{ maxWidth, margin: "0 auto" }}>
           {/* Section header */}
           <div
             className="reveal"
-            style={{ textAlign: "center", marginBottom: "64px" }}
+            style={{ textAlign: "center", marginBottom: "48px" }}
           >
             <span className="section-label" style={{ marginBottom: "16px" }}>
               Our Rooms
@@ -671,7 +661,7 @@ export default function Home() {
             <h2
               style={{
                 fontFamily: "var(--font-heading)",
-                fontSize: "clamp(28px, 4vw, 38px)",
+                fontSize: "clamp(26px, 4vw, 38px)",
                 fontWeight: 500,
                 color: "var(--charcoal)",
                 lineHeight: 1.25,
@@ -684,13 +674,7 @@ export default function Home() {
           </div>
 
           {/* Rooms grid */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-              gap: "32px",
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {rooms.map((room, i) => (
               <div
                 key={room.id}
@@ -731,13 +715,13 @@ export default function Home() {
       ══════════════════════════════════ */}
       <section
         id="facilities"
-        style={{ padding: sectionPadding, backgroundColor: "var(--beige)" }}
+        className="py-16 px-5 sm:px-8 md:py-24 md:px-10 bg-[var(--beige)]"
       >
         <div style={{ maxWidth, margin: "0 auto" }}>
           {/* Header */}
           <div
             className="reveal"
-            style={{ textAlign: "center", marginBottom: "64px" }}
+            style={{ textAlign: "center", marginBottom: "48px" }}
           >
             <span className="section-label" style={{ marginBottom: "16px" }}>
               Facilities & Amenities
@@ -753,7 +737,7 @@ export default function Home() {
             <h2
               style={{
                 fontFamily: "var(--font-heading)",
-                fontSize: "clamp(28px, 4vw, 38px)",
+                fontSize: "clamp(26px, 4vw, 38px)",
                 fontWeight: 500,
                 color: "var(--charcoal)",
                 lineHeight: 1.25,
@@ -766,27 +750,11 @@ export default function Home() {
           </div>
 
           {/* Amenities grid */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: "2px",
-              backgroundColor: "var(--beige-dark)",
-            }}
-          >
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[2px] bg-[var(--beige-dark)]">
             {amenities.map((item, i) => (
               <div
                 key={item.label}
-                className={`amenity-item reveal reveal-delay-${(i % 4) + 1}`}
-                style={{
-                  backgroundColor: "var(--white)",
-                  padding: "36px 28px",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  textAlign: "center",
-                  gap: "14px",
-                }}
+                className={`amenity-item reveal reveal-delay-${(i % 4) + 1} p-5 sm:p-7 flex flex-col items-center text-center gap-3.5 bg-[var(--white)]`}
               >
                 <span style={{ color: "var(--sage)" }}>{item.icon}</span>
                 <span
@@ -814,17 +782,12 @@ export default function Home() {
         style={{ backgroundColor: "var(--charcoal)", overflow: "hidden" }}
       >
         <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            minHeight: "560px",
-          }}
+          style={{ minHeight: "520px" }}
           className="experience-grid"
         >
           {/* Image panel */}
           <div
-            className="img-zoom reveal-left"
-            style={{ position: "relative", minHeight: "400px" }}
+            className="img-zoom reveal-left relative min-h-[320px] sm:min-h-[420px]"
           >
             <img
               src="/rooms/triple/triple-balcony-view.jpg"
@@ -842,14 +805,7 @@ export default function Home() {
 
           {/* Text panel */}
           <div
-            className="reveal-right"
-            style={{
-              padding: "72px 60px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              backgroundColor: "var(--charcoal-soft)",
-            }}
+            className="reveal-right p-6 sm:p-10 md:p-14 lg:p-16 flex flex-col justify-center bg-[var(--charcoal-soft)]"
           >
             <span
               className="section-label"
@@ -895,7 +851,7 @@ export default function Home() {
                 fontSize: "14px",
                 color: "rgba(255,255,255,0.65)",
                 lineHeight: 1.85,
-                marginBottom: "40px",
+                marginBottom: "36px",
               }}
             >
               From Viora Lodge, you are minutes from Gregory Lake, Victoria Park, Hakgala
@@ -905,12 +861,10 @@ export default function Home() {
 
             {/* Nearby attractions */}
             <div
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "12px",
                 borderTop: "1px solid rgba(255,255,255,0.1)",
-                paddingTop: "32px",
+                paddingTop: "28px",
               }}
             >
               {[
@@ -1002,7 +956,7 @@ export default function Home() {
       ══════════════════════════════════ */}
       <section
         id="gallery"
-        style={{ padding: `${sectionPadding.split(" ")[0]} 0`, backgroundColor: "var(--ivory)" }}
+        className="py-16 px-4 sm:px-6 md:py-24 md:px-8 bg-[var(--ivory)]"
       >
         {/* Header */}
         <div
@@ -1161,13 +1115,13 @@ export default function Home() {
           REVIEWS
       ══════════════════════════════════ */}
       <section
-        style={{ padding: sectionPadding, backgroundColor: "var(--white)" }}
+        className="py-16 px-5 sm:px-8 md:py-24 md:px-10 bg-[var(--white)]"
       >
         <div style={{ maxWidth, margin: "0 auto" }}>
           {/* Header */}
           <div
             className="reveal"
-            style={{ textAlign: "center", marginBottom: "56px" }}
+            style={{ textAlign: "center", marginBottom: "48px" }}
           >
             <span className="section-label" style={{ marginBottom: "16px" }}>
               Guest Reviews
@@ -1183,7 +1137,7 @@ export default function Home() {
             <h2
               style={{
                 fontFamily: "var(--font-heading)",
-                fontSize: "clamp(28px, 4vw, 36px)",
+                fontSize: "clamp(26px, 4vw, 36px)",
                 fontWeight: 500,
                 color: "var(--charcoal)",
                 lineHeight: 1.25,
@@ -1194,18 +1148,11 @@ export default function Home() {
           </div>
 
           {/* Review cards */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: "24px",
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {reviews.map((review, i) => (
               <div
                 key={review.name}
-                className={`review-card reveal reveal-delay-${i + 1}`}
-                style={{ padding: "36px 32px" }}
+                className={`review-card reveal reveal-delay-${i + 1} p-6 sm:p-8`}
               >
                 {/* Stars */}
                 <div
@@ -1287,12 +1234,7 @@ export default function Home() {
           CTA SECTION
       ══════════════════════════════════ */}
       <section
-        style={{
-          position: "relative",
-          padding: "120px 24px",
-          overflow: "hidden",
-          backgroundColor: "var(--charcoal)",
-        }}
+        className="relative py-20 px-5 sm:py-28 sm:px-8 overflow-hidden bg-[var(--charcoal)]"
       >
         {/* Background image */}
         <div
@@ -1414,12 +1356,8 @@ export default function Home() {
           style={{
             maxWidth,
             margin: "0 auto",
-            padding: "72px 24px 48px",
-            display: "grid",
-            gridTemplateColumns: "1.5fr 1fr 1fr 1fr",
-            gap: "48px",
           }}
-          className="footer-grid"
+          className="footer-grid px-6 py-14 sm:px-10 sm:py-16"
         >
           {/* Brand column */}
           <div>
@@ -1620,14 +1558,10 @@ export default function Home() {
             padding: "20px 24px",
             maxWidth,
             margin: "0 auto",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
             fontSize: "11px",
             color: "rgba(255,255,255,0.3)",
-            flexWrap: "wrap",
-            gap: "8px",
           }}
+          className="flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left"
         >
           <span>© 2026 Viora Lodge, Nuwara Eliya. All Rights Reserved.</span>
           <span>Designed with care for our guests.</span>
@@ -1653,36 +1587,6 @@ export default function Home() {
         room={selectedRoom}
         onClose={() => setSelectedRoom(null)}
       />
-
-      {/* Responsive overrides */}
-      <style>{`
-        @media (max-width: 900px) {
-          .experience-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-        @media (max-width: 768px) {
-          .footer-grid {
-            grid-template-columns: 1fr 1fr !important;
-            gap: 36px !important;
-          }
-        }
-        @media (max-width: 520px) {
-          .footer-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-        /* Welcome section responsive */
-        @media (max-width: 860px) {
-          .welcome-grid, [style*="grid-template-columns: 1fr 1fr"] {
-            grid-template-columns: 1fr !important;
-          }
-        }
-        /* Gallery hover hint */
-        .gallery-item:hover .gallery-hint-text {
-          opacity: 1 !important;
-        }
-      `}</style>
     </div>
   );
 }

@@ -49,20 +49,19 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
           boxShadow: isScrolled
             ? "0 10px 30px rgba(0, 0, 0, 0.35)"
             : "none",
-          padding: isScrolled ? "8px 0" : "18px 0",
         }}
-        className="fixed top-0 left-0 right-0 z-50"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
+          isScrolled ? "py-1.5 md:py-2" : "py-2.5 md:py-4"
+        }`}
       >
         <div
           style={{ maxWidth: "1280px" }}
-          className="mx-auto px-6 md:px-10 lg:px-16"
+          className="mx-auto px-4 sm:px-6 md:px-10 lg:px-16"
         >
           <div
-            style={{
-              transition: "height 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-              height: isScrolled ? "56px" : "78px",
-            }}
-            className="flex items-center justify-between"
+            className={`flex items-center justify-between transition-all duration-400 ${
+              isScrolled ? "h-12 md:h-14" : "h-14 md:h-20"
+            }`}
           >
             {/* Logo — Large at top, sleek compact on scroll */}
             <a href="#home" className="flex items-center shrink-0">
@@ -70,13 +69,14 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
                 src="/logo.png"
                 alt="Viora Lodge"
                 style={{
-                  height: isScrolled ? "46px" : "74px",
                   width: "auto",
                   objectFit: "contain",
                   filter: "drop-shadow(0 2px 12px rgba(0,0,0,0.6))",
                   transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
                 }}
-                className="hover:scale-105"
+                className={`hover:scale-105 ${
+                  isScrolled ? "h-9 md:h-12" : "h-11 md:h-16"
+                }`}
               />
             </a>
 
@@ -204,13 +204,12 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
 
           {/* Drawer */}
           <div
-            className="mobile-drawer absolute right-0 top-0 h-full flex flex-col"
+            className="mobile-drawer absolute right-0 top-0 h-full flex flex-col w-[280px] max-w-[85vw]"
             style={{
-              width: "290px",
               backgroundColor: "var(--charcoal)",
               borderLeft: "1px solid rgba(184, 151, 62, 0.25)",
               boxShadow: "-20px 0 60px rgba(0,0,0,0.5)",
-              paddingTop: "80px",
+              paddingTop: "70px",
             }}
           >
             <button

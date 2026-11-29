@@ -18,17 +18,7 @@ export default function FloatingActions({
     <>
       {/* ── FLOATING ACTIONS (bottom right) ── */}
       <div
-        style={{
-          position: "fixed",
-          bottom: "28px",
-          right: "24px",
-          zIndex: 40,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-end",
-          gap: "10px",
-          fontFamily: "var(--font-body)",
-        }}
+        className={`floating-actions-container ${isScrolled ? "with-bar" : ""}`}
       >
         {/* WhatsApp */}
         <a

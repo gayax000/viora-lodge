@@ -184,7 +184,7 @@ export default function RoomCard({
       )}
 
       {/* ── ROOM INFO ── */}
-      <div style={{ padding: "28px 28px 20px" }}>
+      <div className="p-5 sm:p-7 pb-5">
         {/* Room name */}
         <h3
           style={{
@@ -277,12 +277,7 @@ export default function RoomCard({
 
       {/* ── ACTION BUTTONS ── */}
       <div
-        style={{
-          padding: "0 28px 28px",
-          display: "grid",
-          gridTemplateColumns: "1fr 1.4fr",
-          gap: "10px",
-        }}
+        className="px-5 pb-5 sm:px-7 sm:pb-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5"
       >
         <button
           type="button"

@@ -28,12 +28,15 @@
 ───────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 body {
   background-color: var(--ivory);
   color: var(--charcoal);
   font-family: var(--font-body);
+  max-width: 100vw;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -347,20 +350,96 @@ body {
     gap: 8px;
   }
   .showcase-left {
-    height: 420px;
+    height: 380px;
   }
   .showcase-right {
-    height: 320px;
+    height: 280px;
     gap: 8px;
   }
 }
 
 @media (max-width: 600px) {
   .showcase-left {
-    height: 340px;
+    height: 290px;
   }
   .showcase-right {
-    height: 250px;
+    height: 220px;
+  }
+  .view-all-badge {
+    padding: 7px 12px;
+    font-size: 10px;
+    bottom: 10px;
+    right: 10px;
+  }
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE LAYOUT GRIDS
+───────────────────────────────────────── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+@media (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .experience-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+}
+
+/* ─────────────────────────────────────────
+   FLOATING ACTIONS RESPONSIVE
+───────────────────────────────────────── */
+.floating-actions-container {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: var(--font-body);
+  transition: bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-actions-container.with-bar {
+  bottom: 74px;
+}
+
+@media (min-width: 768px) {
+  .floating-actions-container,
+  .floating-actions-container.with-bar {
+    bottom: 28px;
+    right: 24px;
   }
 }
 

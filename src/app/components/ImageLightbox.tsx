@@ -55,8 +55,6 @@ export default function ImageLightbox({
         onClick={onClose}
         style={{
           position: "absolute",
-          top: "20px",
-          right: "20px",
           zIndex: 10,
           width: "40px",
           height: "40px",
@@ -70,6 +68,7 @@ export default function ImageLightbox({
           justifyContent: "center",
           transition: "background-color 0.2s",
         }}
+        className="top-3 right-3 sm:top-5 sm:right-5"
         onMouseEnter={(e) => {
           (e.currentTarget as HTMLButtonElement).style.backgroundColor = "rgba(255,255,255,0.15)";
         }}
@@ -98,8 +97,8 @@ export default function ImageLightbox({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            padding: "0 4px",
           }}
+          className="px-1 pr-12 sm:pr-1"
         >
           <span
             style={{
